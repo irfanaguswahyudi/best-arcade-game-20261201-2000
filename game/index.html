@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e1a">
+  <title>NOVA ANVIL — Forge cores in the belt</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #0a0e1a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #0a0e1a;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+    }
+
+    #game {
+      display: block;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: auto;
+      max-width: 100vw;
+      max-height: 100vh;
+      aspect-ratio: 16 / 9;
+      background: #0a0e1a;
+      touch-action: none;
+      outline: none;
+    }
+
+    @supports (height: 100dvh) {
+      #game {
+        width: min(100vw, calc(100dvh * 16 / 9));
+        max-height: 100dvh;
+      }
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <canvas
+    id="game"
+    width="1280"
+    height="720"
+    tabindex="0"
+    aria-label="NOVA ANVIL arcade game. Move with WASD, aim with the mouse, click to fire, press Space for a nova bomb, P or Escape to pause, and M to mute."
+    aria-describedby="status"
+  >NOVA ANVIL requires a browser with canvas support.</canvas>
+  <div id="status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true">
+    NOVA ANVIL. Press Enter or click to start.
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
